@@ -1,7 +1,11 @@
 // src/config/db.js
 // Prisma client configuration
+import dotenv from "dotenv";
+dotenv.config();
 
 const { PrismaClient } = require("@prisma/client");
+
+
 
 // ============================================================
 // BUG: The database URL is HARDCODED below instead of reading
@@ -13,7 +17,7 @@ const { PrismaClient } = require("@prisma/client");
 const prisma = new PrismaClient({
   datasources: {
     db: {
-      url: "postgresql://postgres:password@localhost:5432/notevault",
+      url: process.env.DATABASE_URL,
     },
   },
 });

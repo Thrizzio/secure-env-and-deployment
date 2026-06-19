@@ -22,6 +22,23 @@ const PORT = process.env.PORT || 3000;
 // making it much harder to debug than a clean startup error.
 // ============================================================
 
+function validateEnv() {
+    const requiredVars = [
+        "DATABASE_URL",
+        "JWT_SECRET"
+    ];
+
+    for (const envVar of requiredVars) {
+        if (!process.env[envVar]) {
+            console.error(`Missing required environment variable: ${envVar}`);
+            process.exit(1);
+        }
+    }
+}
+
+validateEnv();
+
+
 // Middleware
 app.use(cors());
 app.use(express.json());
